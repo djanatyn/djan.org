@@ -207,7 +207,7 @@
 &lt;p&gt;because we disabled outbound internet access for these IP cameras, they were unable to set the time at boot! when running an NTP test, we can see that they fail to connect to &lt;code&gt;pool.ntp.org&lt;/code&gt;:&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src=&quot;/img/petcam_ntp_failure.webp&quot; alt=&quot;screenshot of failed ntp connection using pool.ntp.org&quot;&gt;&lt;figcaption&gt;&lt;p&gt;pool.ntp.org fails because of our firewall rules&lt;/p&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;i run an NTP server on our OpenWRT router, so adding another &lt;code&gt;Allow-NTP-Camera-To-Router&lt;/code&gt; firewall rule and changing our NTP server to &lt;code&gt;192.168.40.1&lt;/code&gt; should work, after i made sure the NTP server was enabled in OpenWRT:&lt;/p&gt;
+&lt;p&gt;i run an NTP server on our OpenWRT router, so adding another &lt;code&gt;Allow-NTP-Camera-To-Router&lt;/code&gt; firewall rule and changing our NTP server to &lt;code&gt;192.168.40.1&lt;/code&gt; should work:&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src=&quot;/img/petcam_ntp_success.webp&quot; alt=&quot;screenshot of sucessful ntp connection using 192.168.40.1&quot; height=&quot;100&quot;&gt;&lt;figcaption&gt;&lt;p&gt;&lt;code&gt;192.168.40.1&lt;/code&gt; succeeds because of our &lt;code&gt;Allow-NTP-Camera-To-Router&lt;/code&gt; rule&lt;/p&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;h2 id=&quot;main-streams-and-substreams&quot;&gt;main streams and substreams&lt;a class=&quot;zola-anchor&quot; href=&quot;#main-streams-and-substreams&quot; aria-label=&quot;Anchor link for: main-streams-and-substreams&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;

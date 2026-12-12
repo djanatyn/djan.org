@@ -238,7 +238,7 @@ because we disabled outbound internet access for these IP cameras, they were una
 
 {{ <figure src="/img/petcam_ntp_failure.webp" caption="pool.ntp.org fails because of our firewall rules" alt="screenshot of failed ntp connection using pool.ntp.org" /> }}
 
-i run an NTP server on our OpenWRT router, so adding another `Allow-NTP-Camera-To-Router` firewall rule and changing our NTP server to `192.168.40.1` should work, after i made sure the NTP server was enabled in OpenWRT:
+i run an NTP server on our OpenWRT router, so adding another `Allow-NTP-Camera-To-Router` firewall rule and changing our NTP server to `192.168.40.1` should work:
 
 {{ <figure src="/img/petcam_ntp_success.webp" height="100" caption="`192.168.40.1` succeeds because of our `Allow-NTP-Camera-To-Router` rule" alt="screenshot of sucessful ntp connection using 192.168.40.1" /> }}
 
