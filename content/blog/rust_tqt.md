@@ -179,7 +179,7 @@ we'll export a `draw_text(int32_t x, int32_t y, const char *text)` function from
 
 we'll create a simple program that rotates the screen, fills it with black, and draws some white text.
 
-we can just export our `rust_draw_hello` functions directly from the arudino sketch:
+we can just export our `draw_text` function directly from the arudino sketch:
 
 ```c++
 #include <TFT_eSPI.h>

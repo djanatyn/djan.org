@@ -534,7 +534,7 @@ of swap consumed:&lt;/p&gt;
 &lt;h2 id=&quot;cargo-the-c-sketch&quot;&gt;cargo## the C++ sketch&lt;a class=&quot;zola-anchor&quot; href=&quot;#cargo-the-c-sketch&quot; aria-label=&quot;Anchor link for: cargo-the-c-sketch&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;we&#39;ll create a simple program that rotates the screen, fills it with black, and draws some white text.&lt;/p&gt;
-&lt;p&gt;we can just export our &lt;code&gt;rust_draw_hello&lt;/code&gt; functions directly from the arudino sketch:&lt;/p&gt;
+&lt;p&gt;we can just export our &lt;code&gt;draw_text&lt;/code&gt; function directly from the arudino sketch:&lt;/p&gt;
 &lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;cpp&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-10&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-10&quot;&gt;include&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;TFT_eSPI.h&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;TFT_eSPI&lt;/span&gt;&lt;span&gt; tft&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
