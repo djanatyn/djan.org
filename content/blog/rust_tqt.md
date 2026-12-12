@@ -1,7 +1,7 @@
 +++
 title = "running rust on the LILYGO T-QT Pro S3N8"
-description = "tailscale, frigate, openwrt"
-date = 2026-12-12
+description = "first experiments running rust on cheap microcontrollers"
+date = 2026-12-13
 draft = false
 
 [taxonomies]

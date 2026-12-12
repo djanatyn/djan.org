@@ -56,6 +56,7 @@ nav = [
     { name = "blog", path = "/blog" },
     { name = "resume", path = "/assets/resume.pdf" },
     { name = "github", path = "https://github.com/djanatyn" },
+    { name = "codeberg", path = "https://codeberg.org/djanatyn" },
     { name = "last.fm", path = "https://www.last.fm/user/djanatyn" },
     { name = "steam", path = "https://steamcommunity.com/id/djanatyn" },
 ]

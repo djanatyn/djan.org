@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges" class="TridactylThemeDefault">
+  <!-- Pixel computer logo from swag.recurse.com (barakchamo/rc-badges, MIT) -->
+  <rect width="88" height="31" fill="#000"/>
+  <g transform="translate(5 1) scale(2)">
+    <rect x="0" y="0" width="12" height="10" fill="black"/>
+    <rect x="1" y="1" width="10" height="8" fill="white"/>
+    <rect x="2" y="2" width="8" height="6" fill="black"/>
+    <rect x="2" y="3" width="1" height="1" fill="#61ae24"/>
+    <rect x="4" y="3" width="1" height="1" fill="#61ae24"/>
+    <rect x="6" y="3" width="1" height="1" fill="#61ae24"/>
+    <rect x="3" y="5" width="2" height="1" fill="#61ae24"/>
+    <rect x="6" y="5" width="2" height="1" fill="#61ae24"/>
+    <rect x="4" y="9" width="4" height="3" fill="black"/>
+    <rect x="1" y="11" width="10" height="4" fill="white"/>
+    <rect x="0" y="12" width="12" height="3" fill="white"/>
+    <rect x="2" y="13" width="1" height="1" fill="black"/>
+    <rect x="3" y="12" width="1" height="1" fill="black"/>
+    <rect x="4" y="13" width="1" height="1" fill="black"/>
+    <rect x="5" y="12" width="1" height="1" fill="black"/>
+    <rect x="6" y="13" width="1" height="1" fill="black"/>
+    <rect x="7" y="12" width="1" height="1" fill="black"/>
+    <rect x="8" y="13" width="1" height="1" fill="black"/>
+    <rect x="9" y="12" width="1" height="1" fill="black"/>
+  </g>
+  <rect x="0.5" y="0.5" width="87" height="30" fill="none" stroke="#61ae24"/>
+  <g font-family="Verdana, Geneva, 'DejaVu Sans', sans-serif" shape-rendering="auto">
+    <text x="33" y="14" font-size="10" font-weight="bold" fill="#61ae24" textLength="50" lengthAdjust="spacingAndGlyphs">RECURSE</text>
+    <text x="33" y="25" font-size="9" fill="#fff" textLength="50" lengthAdjust="spacingAndGlyphs">webring</text>
+  </g>
+<span xmlns="" class="cleanslate TridactylStatusIndicator  TridactylModenormal "><select><option>normal</option></select></span></svg>
