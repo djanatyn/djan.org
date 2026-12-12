@@ -531,7 +531,7 @@ of swap consumed:&lt;/p&gt;
 &lt;li&gt;rust functions for C++ to call&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;we&#39;ll export a &lt;code&gt;draw_text(int32_t x, int32_t y, const char *text)&lt;/code&gt; function from C++ (calling internal TFT functions), and we&#39;ll export a &lt;code&gt;rust_draw_hello()&lt;/code&gt; function from Rust (calling &lt;code&gt;draw_text&lt;/code&gt;).&lt;/p&gt;
-&lt;h2 id=&quot;cargo-the-c-sketch&quot;&gt;cargo## the C++ sketch&lt;a class=&quot;zola-anchor&quot; href=&quot;#cargo-the-c-sketch&quot; aria-label=&quot;Anchor link for: cargo-the-c-sketch&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
+&lt;h2 id=&quot;the-c-sketch&quot;&gt;the C++ sketch&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-c-sketch&quot; aria-label=&quot;Anchor link for: the-c-sketch&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;we&#39;ll create a simple program that rotates the screen, fills it with black, and draws some white text.&lt;/p&gt;
 &lt;p&gt;we can just export our &lt;code&gt;draw_text&lt;/code&gt; function directly from the arudino sketch:&lt;/p&gt;

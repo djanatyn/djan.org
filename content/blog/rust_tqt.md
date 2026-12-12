@@ -175,7 +175,7 @@ this means we'll need to `extern` both:
 
 we'll export a `draw_text(int32_t x, int32_t y, const char *text)` function from C++ (calling internal TFT functions), and we'll export a `rust_draw_hello()` function from Rust (calling `draw_text`).
 
-## cargo## the C++ sketch
+## the C++ sketch
 
 we'll create a simple program that rotates the screen, fills it with black, and draws some white text.
 
