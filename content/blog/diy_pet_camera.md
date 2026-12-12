@@ -1,7 +1,7 @@
 +++
 title = "creating a DIY privacy-respecting remote pet camera system"
 description = "tailscale, frigate, openwrt"
-date = 2026-11-28
+date = 2026-12-12
 draft = false
 
 [taxonomies]
@@ -19,13 +19,13 @@ i had a scary situation while traveling earlier this year. my cat domino went mi
 
 none of my petsitters could find domino while we were gone, and he wasn't located until we got home and found him hiding in a closet, in our building's basement.
 
-{{ <figure src="/img/petcam-domino-missing.jpg" caption="we found him!" alt="finding my cat under the staircase" /> }}
+{{ <figure src="/img/petcam_domino_missing.webp" caption="we found him!" alt="finding my cat under the staircase" /> }}
 
 as you can imagine, that was a traumatic experience for everybody involved :( i was so grateful to be reunited with domino, but so concerned with the questions i couldn't answer: when did he get out? how long had he been gone? i felt so guilty.
 
 we've both had some time to heal. i'm happy to report that domino is in good health after that adventure: 
 
-{{ <figure src="/img/petcam_domino.jpg" caption="domino (very safe, very cute)" alt="domino is safe and very cute" /> }}
+{{ <figure src="/img/petcam_domino.webp" caption="domino (very safe, very cute)" alt="domino is safe and very cute" /> }}
 
 in the aftermath of it all, i was terrified by the idea of traveling, leaving domino home alone again, not knowing whether he was safe. i wanted the reassurance of a pet camera system, without needing to compromise on my privacy by trusting a company to build one for me.
 
@@ -35,7 +35,7 @@ i've been able to travel while knowing domino is safe when nobody is at home. it
 
 i used [2x ANNKE C500 PoE IP cameras](https://www.annke.com/products/c500), an [Omada 5-Port Gigabit PoE+ managed switch](https://www.omadanetworks.com/us/business-networking/omada-switch-agile/es205gp/v2/), [OpenWRT's firewall to create an isolated IoT network segment](https://openwrt.org/docs/guide-user/firewall/firewall_configuration), a [Synology DSM DS220+](https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/20-year/DS220+/enu/Synology_DS220_Plus_Data_Sheet_enu.pdf) for networked storage and compute, [frigate NVR](https://frigate.video/) for recording and replay, and [tailscale](https://tailscale.com/blog/how-tailscale-works) for remote access.
 
-{{ <figure src="/img/petcam-domino-closet.gif" caption="he loves hiding in this closet" alt="gif of domino hiding in the closet" /> }}
+{{ <figure src="/img/petcam_domino_closet.webp" caption="he loves hiding in this closet" alt="gif of domino hiding in the closet" /> }}
 
 # why not just use a normal pet camera?
 
@@ -45,11 +45,11 @@ an immediate concern is **subscription cost**. many commodity IoT pet cameras bu
 
 i've never used an amazon ring camera, but if i understand correctly, it appears you need to pay at least $5/month for a feature as basic as remote playback of video recordings:
 
-{{ <figure src="/img/petcam-ring-protect-plan.png" caption="i do not think video recording is an advanced camera feature" alt="Q: Is a Ring Protect Plan required to use my Ring products? / A: No. Your Ring products provide certain features without a plan. We recommend subscribing to a plan to get the most out of your devices with video recording and other advanced features." /> }}
+{{ <figure src="/img/petcam_ring_protect_plan.webp" caption="i do not think video recording is an advanced camera feature" alt="Q: Is a Ring Protect Plan required to use my Ring products? / A: No. Your Ring products provide certain features without a plan. We recommend subscribing to a plan to get the most out of your devices with video recording and other advanced features." /> }}
 
 the low price of the camera is a bit misleading, as you'll need to pay an extra monthly to use basic features of the device. the cheapest plans often only include a single camera, so you'll need to pay even more if you want any coverage!
 
-{{ <figure src="/img/petcam-ring-solo-cost.png" caption="$100/year minimum subscription for two ring cameras that record video" alt="Ring Solo: $4.99/mo or $49.99/yr + applicable tax. Video recording, smart alerts, and more, for *one device.*" /> }}
+{{ <figure src="/img/petcam_ring_solo_cost.webp" caption="$100/year minimum subscription for two ring cameras that record video" alt="Ring Solo: $4.99/mo or $49.99/yr + applicable tax. Video recording, smart alerts, and more, for *one device.*" /> }}
 
 these devices also send audio and video of your home to servers outside of your control. [breaches happen](https://www.nytimes.com/wirecutter/reviews/wyze-security-breach/), with frightening outcomes:
 
@@ -57,7 +57,7 @@ these devices also send audio and video of your home to servers outside of your 
 In February 2024, approximately **thirteen thousand users of Wyze security cameras received footage of someone else’s home** due to a malfunction in their device’s camera feed. Wyze’s second data breach in less than six months, the incident followed a glitch in September the previous year in response to which several consumers voiced their concern on the social news website Reddit. One person alarmingly wrote **‘I don’t know why, but I can see someone else’s camera,’** while another posted, ‘Apologies if this is your house.’
 {% </quote> %}
 
-Wyze themselves reported that these [were only thumbnails, and only 1,504 users clicked on them](https://forums.wyze.com/t/update-on-investigation-of-2-16-24-security-issue/291002/3), but acknowledges that "in some cases an Event Video was able to be viewed".
+Wyze themselves reported that [13,000 users were shown thumbnails, but only 1,504 users clicked on them](https://forums.wyze.com/t/update-on-investigation-of-2-16-24-security-issue/291002/3), but acknowledges that "in some cases an Event Video was able to be viewed".
 
 > The incident was caused by a third-party caching client library that was recently integrated into our system. This client library received unprecedented load conditions caused by devices coming back online all at once. As a result of increased demand, it mixed up device ID and user ID mapping and connected some data to incorrect accounts.
 
@@ -69,13 +69,13 @@ The company has made law enforcement access a regular part of its business. As e
 
 this partnership between Ring and Flock was [later canceled before launching](https://ring.com/blog/about-ring/ring-and-flock-cancel-partnership), with an announcement reassuring us that "Participation is always voluntary", and that police do not automatically receive access to footage.
 
-however, [Ring's current "Law Enforcement Guidelines" support page](https://ring.com/support/articles/oi8t6/Learn-About-Ring-Law-Enforcement-Guidelines) notes that "Ring reserves the right to **respond immediately to urgent law enforcement requests** for information in cases involving imminent danger of death or serious physical injury to any person.", and that they may not even notify the account owner when "Ring believes that notice could result in danger or **could be counterproductive**".
+[Ring's current "Law Enforcement Guidelines" support page](https://ring.com/support/articles/oi8t6/Learn-About-Ring-Law-Enforcement-Guidelines) notes that "Ring reserves the right to **respond immediately to urgent law enforcement requests** for information in cases involving imminent danger of death or serious physical injury to any person.", and that they may not even notify the account owner when "Ring believes that notice could result in danger or **could be counterproductive**".
 
 **trusting an external service to handle your most intimate data** is the core problem. even if you trust a service today, that service [could be sold to another company you *don't* trust](https://www.sec.gov/Archives/edgar/data/1018724/000101872419000004/amzn-20181231x10k.htm) next week!
 
 this meant that i wanted to store **all of my video data locally**. none of the video gets stored on a company's cloud storage service.
 
-{{ <figure src="/img/petcam_nas.jpg" caption="all of my data is in this box!" alt="photo of my NAS" /> }}
+{{ <figure src="/img/petcam_nas.webp" caption="all of my data is in this box!" alt="photo of my NAS" /> }}
 
 # picking frigate
 
@@ -146,11 +146,11 @@ it's quite common to power cameras using an ethernet cable via [PoE (Power over 
 
 in order to send power over ethernet cables, you need a source that supports that power output. my router was not up to the task, so i needed to acquire a PoE-capable switch:
 
-{{ <figure src="/img/petcam_omada_switch.jpg" caption="omada 5-port gigabit easy managed switch with 4-port PoE+" alt="photo of powered omada switch" /> }}
+{{ <figure src="/img/petcam_omada_switch.webp" caption="omada 5-port gigabit easy managed switch with 4-port PoE+" alt="photo of powered omada switch" /> }}
 
 this switch is [managed](https://en.wikipedia.org/wiki/Network_switch#Configuration_options) and runs a web interface! you can use it for troubleshooting PoE issues:
 
-{{ <figure src="/img/petcam-omada-poe-status.png" alt="screenshot of power status in omada switch web interface" /> }}
+{{ <figure src="/img/petcam_omada_poe_status.webp" alt="screenshot of power status in omada switch web interface" /> }}
 
 this also simplified network segmentation: OpenWRT will place every device connected to the switch (the IP cameras) into a restricted `camera` zone. the `camera` zone lacks WAN access, and all DHCP requests are assigned an IP in an isolated subnet.
 
@@ -176,7 +176,7 @@ config interface 'camera'
 	option multipath 'off'
 ```
 
-{{ <figure src="/img/petcam_camera_zone.jpg" caption="openWRT kernel logs" alt="screenshot of the camera interface kernel coming up in kernel logs" /> }}
+{{ <figure src="/img/petcam_camera_zone.webp" caption="openWRT kernel logs" alt="screenshot of the camera interface kernel coming up in kernel logs" /> }}
 
 we run DHCP for the `camera` zone so that IP addresses are automatically assigned:
 ```
@@ -227,7 +227,7 @@ i also added a similar `Allow-Mac-To-Camera`, so i could configure the cameras v
 
 i needed to configure each IP camera with user accounts, main and substream camera settings, and NTP configuration:
 
-{{ <figure src="/img/petcam-annke.png" alt="screenshot of the ANNKE camera web interface " /> }}
+{{ <figure src="/img/petcam_annke.webp" alt="screenshot of the ANNKE camera web interface " /> }}
 
 i used my `admin` account to configure the camera, and created a reduced privileges `synology` account for frigate to connect with.
 
@@ -235,11 +235,11 @@ i muted the microphone; i don't want to accidentally record any conversations ha
 
 because we disabled outbound internet access for these IP cameras, they were unable to set the time at boot! when running an NTP test, we can see that they fail to connect to `pool.ntp.org`:
 
-{{ <figure src="/img/petcam_ntp_failure.png" caption="pool.ntp.org fails because of our firewall rules" alt="screenshot of failed ntp connection using pool.ntp.org" /> }}
+{{ <figure src="/img/petcam_ntp_failure.webp" caption="pool.ntp.org fails because of our firewall rules" alt="screenshot of failed ntp connection using pool.ntp.org" /> }}
 
 i run an NTP server on our OpenWRT router, so adding another `Allow-NTP-Camera-To-Router` firewall rule and changing our NTP server to `192.168.40.1` should work, after i made sure the NTP server was enabled in OpenWRT:
 
-{{ <figure src="/img/petcam_ntp_success.png" height="100" caption="`192.168.40.1` succeeds because of our `Allow-NTP-Camera-To-Router` rule" alt="screenshot of sucessful ntp connection using 192.168.40.1" /> }}
+{{ <figure src="/img/petcam_ntp_success.webp" height="100" caption="`192.168.40.1` succeeds because of our `Allow-NTP-Camera-To-Router` rule" alt="screenshot of sucessful ntp connection using 192.168.40.1" /> }}
 
 ## main streams and substreams
 
@@ -263,7 +263,7 @@ go2rtc:
     # camera_02_sub: ...
 ```
 
-and we confiure each camera with both streams (main for recording, sub for detection):
+and we configure each camera with both streams (main for recording, sub for detection):
 ```yaml
 cameras:
   camera_01:
@@ -301,7 +301,7 @@ let endpoint = $"($camera.ip):($camera.port)"
 mpv $"rtsp://($credentials)@($endpoint)/($camera.streams.main)"
 ```
 
-{{ <figure src="/img/petcam_domino_rtsp.png" alt="screenshot of mpv showing the cat domino sniffing a toy, with an origami structure in frame." /> }}
+{{ <figure src="/img/petcam_domino_rtsp.webp" alt="screenshot of mpv showing the cat domino sniffing a toy, with an origami structure in frame." /> }}
 
 # accessing the web interface
 
@@ -316,6 +316,8 @@ services:
     devices:
       - /dev/dri:/dev/dri
     shm_size: "512mb"
+    ports:
+    - "8554:8554"
     environment:
       - FRIGATE_CAMERA_01_PASSWORD=${FRIGATE_CAMERA_01_PASSWORD}
       - FRIGATE_CAMERA_02_PASSWORD=${FRIGATE_CAMERA_02_PASSWORD}
@@ -344,7 +346,7 @@ djan.org.              SOA   IN     10800s  ns1.gandi.net.                192.16
                                             10800
 ```
 
-`10.107.193.63` is part of the [`100.64.0.0/10` Tailscale CGNAT](https://tailscale.com/docs/reference/reserved-ip-addresses). you can attempt to access this IP, but unless you're on my tailnet, you won't be able to access my NAS!
+`100.107.193.63` is part of the [`100.64.0.0/10` Tailscale CGNAT](https://tailscale.com/docs/reference/reserved-ip-addresses). you can attempt to access this IP, but unless you're on my tailnet, you won't be able to access my NAS!
 
 my routing tables take me through my tailnet:
 ```bash
@@ -370,7 +372,7 @@ this traffic may traverse the [tailscale DERP servers](https://tailscale.com/doc
 
 it certainly took a few hours of iterating through error messages, but i eventually reached a questionably stable, mostly functional DIY petcam i could access from my phone:
 
-{{ <figure src="/img/petcam_frigate_running.png" caption="browsing the petcam from my phone!" alt="a screenshot of an android browser visiting frigate in the browser, showing the hallway camera" /> }}
+{{ <figure src="/img/petcam_frigate_running.webp" caption="browsing the petcam from my phone!" alt="a screenshot of an android browser visiting frigate in the browser, showing the hallway camera" /> }}
 
 # help my NAS is crashing
 
@@ -400,39 +402,39 @@ i found a [friendly reddit thread](https://www.reddit.com/r/synology/comments/j9
 
 this is neat, as synology only officially supports 6 GB of RAM maximum, putting 4GB in the slot. i was a bit nervous:
 
-{{ <figure src="/img/petcam_synology_ram.jpg" caption="shiny new RAM!" alt="photograph of a stick of RAM" /> }}
+{{ <figure src="/img/petcam_synology_ram.webp" caption="shiny new RAM!" alt="photograph of a stick of RAM" /> }}
 
 it took me a few reboots to get it properly seated:
 
-{{ <figure src="/img/petcam_synology_ram_install.jpg" caption="i think it's in there right" alt="photograph of the RAM inside the NAS" /> }}
+{{ <figure src="/img/petcam_synology_ram_install.webp" caption="i think it's in there right" alt="photograph of the RAM inside the NAS" /> }}
 
-i was so happy when it registered 9.6Gi of memory available!
+i was so happy when it registered 9.6Gi of usable memory!
 
-{{ <figure src="/img/petcam_synology_ram_terminal.jpg" caption="yahoo!" alt="photograph of my terminal showing ram detected" /> }}
+{{ <figure src="/img/petcam_synology_ram_terminal.webp" caption="yahoo!" alt="photograph of my terminal showing ram detected" /> }}
 
 # testing out my system
 
 i had a trip to NYC, so i set up my cameras, made sure frigate was running, told domino goodbye, and rode my bike in the early morning rain towards the amtrak station.
 
-{{ <figure src="/img/petcam_bike_amtrak.jpg" alt="picture of my bike at the amtrak train station" /> }}
+{{ <figure src="/img/petcam_bike_amtrak.webp" alt="picture of my bike at the amtrak train station" /> }}
 
 i played mina the hollower on the train:
 
-{{ <figure src="/img/petcam_mina.jpg" alt="photograph of my laptop on the train playing mina the hollower" /> }}
+{{ <figure src="/img/petcam_mina.webp" alt="photograph of my laptop on the train playing mina the hollower" /> }}
 
 the ride was calm.
 
-{{ <figure src="/img/petcam_horseshoe_bend.jpg" caption="the famous [horseshoe curve](https://en.wikipedia.org/wiki/Horseshoe_Curve_(Pennsylvania))" alt="photo of the horseshoe curve from the train" /> }}
+{{ <figure src="/img/petcam_horseshoe_bend.webp" caption="the famous [horseshoe curve](https://en.wikipedia.org/wiki/Horseshoe_Curve_(Pennsylvania))" alt="photo of the horseshoe curve from the train" /> }}
 
 my tailscale network stayed up, the cameras kept running, the NAS was mostly fine (albeit somewhat slow), and the memory was staying stable with no swapping.
 
 i got to NYC safe, grabbed some [PLNT BURGER](https://www.plntburger.com/) on broadway, and made my way to my cozy hotel room:
 
-{{ <figure src="/img/petcam_nyc_hotel.jpg" alt="photograph of my bike in my small hotel room" /> }}
+{{ <figure src="/img/petcam_nyc_hotel.webp" alt="photograph of my bike in my small hotel room" /> }}
 
 i checked my phone:
 
-{{ <figure src="/img/petcam_nyc_pic.png" alt="screenshot of domino sitting on safe and sound on frigate" /> }}
+{{ <figure src="/img/petcam_nyc_pic.webp" alt="screenshot of domino sitting on safe and sound on frigate" /> }}
 
 even as i write this, tears stream down my face just to know that he was safe. i think if you've ever had a pet go missing, you understand.
 
@@ -461,9 +463,9 @@ Real Time Streaming Protocol
     \r\n
 ```
 
-{{ <figure src="/img/petcam_wireshark.png" alt="screenshot of wireshark packet capture" caption="uhoh that's me" /> }}
+{{ <figure src="/img/petcam_wireshark.webp" alt="screenshot of wireshark packet capture" caption="uhoh that's me" /> }}
 
-wireshark could decrypt RTP audio sent to my machine (good thing i muted the microphone!), and the RTSP Digest authentication response was visible, which can be used for offline password-cracking.
+wireshark could decode RTP audio sent to my machine (good thing i muted the microphone!), and the RTSP Digest authentication response was visible, which can be used for offline password-cracking. the audio packets contained only silence.
 
 i tried using [`hashcat`](https://hashcat.net/hashcat/) to crack my own password without any success (hooray?).
 
@@ -477,7 +479,7 @@ there are alternative IP camera firmwares that are developed in the open, and yo
 
 i think it might have been a good idea to *start* with OpenIPC and a less expensive camera, instead of accepting the stock firmware that my IP camera comes with.
 
-this seems great for my security posture as well. as time passes, more vulnerabilities are found, and i'm sure my camera has some juicy ones that would give a motivated attacker an opening. keeping my firmware (and the dependencies it contains) up to date with OpenIPC would give me peace.
+this seems great for my security posture as well. as time passes, more vulnerabilities are found, and i think it's likely that my camera has some juicy ones that would give a motivated attacker an opening. keeping my firmware (and the dependencies it contains) up to date with OpenIPC would give me peace.
 
 ## i'm not sure frigate is the best NVR for me
 
