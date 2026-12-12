@@ -605,7 +605,7 @@ of swap consumed:&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  = note: the `xtensa-esp32s3-none-elf` target may not be installed&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  = help: consider building the standard library from source with `cargo build -Zbuild-std`&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-6 z-d-7&quot;&gt;unstable&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;build-std&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;core&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;i still feel a bit confused by this - aren&#39;t we used &lt;code&gt;#![no_std]&lt;/code&gt;? i wonder if this is a development environment issue.&lt;/p&gt;
+&lt;p&gt;i still feel a bit confused by this - aren&#39;t we using &lt;code&gt;#![no_std]&lt;/code&gt;? i wonder if this is a development environment issue.&lt;/p&gt;
 &lt;h2 id=&quot;flashing-the-firmware&quot;&gt;flashing the firmware&lt;a class=&quot;zola-anchor&quot; href=&quot;#flashing-the-firmware&quot; aria-label=&quot;Anchor link for: flashing-the-firmware&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;to flash the firmware, first, we need to build the rust library:&lt;/p&gt;

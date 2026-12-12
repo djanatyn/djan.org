@@ -269,7 +269,7 @@ error[E0463]: can't find crate for `core`
 [unstable]
 build-std = ["core"]
 ```
-i still feel a bit confused by this - aren't we used `#![no_std]`? i wonder if this is a development environment issue.
+i still feel a bit confused by this - aren't we using `#![no_std]`? i wonder if this is a development environment issue.
 
 ## flashing the firmware
 
