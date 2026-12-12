@@ -177,15 +177,6 @@ we'll export a `draw_text(int32_t x, int32_t y, const char *text)` function from
 
 ## cargo (embedded edition)
 
-rust needs a bit more ceremony when interfacing with the C ABI.
-
-for a start, we'll need to [define a panic handler](https://docs.rust-embedded.org/book/start/panicking.html):
-
-> Panicking is a core part of the Rust language. Built-in operations like indexing are runtime checked for memory safety. When out of bounds indexing is attempted this results in a panic.
->
-> In the standard library panicking has a defined behavior: it unwinds the stack of the panicking thread, unless the user opted for aborting the program on panics.
->
-> In programs without standard library, however, the panicking behavior is left undefined. A behavior can be chosen by declaring a `#[panic_handler]` function.
 
 we'll set `profile.dev.panic` and `profile.release.panic` to `"abort"` in `Cargo.toml`:
 
@@ -197,13 +188,7 @@ edition = "2024"
 
 [lib]
 crate-type = ["staticlib"]
-
-[profile.dev]
-panic = "abort"
-
-[profile.release]
-panic = "abort"
-```
+  ```
 
 ## the C++ sketch
 
@@ -247,6 +232,7 @@ don't worry, it's only a few lines of code:
 ```rust
 #![no_std]
 use core::ffi::c_char;
+use core::panic::PanicInfo;
 
 unsafe extern "C" {
     fn draw_text(x: i32, y: i32, text: *const c_char);
@@ -262,29 +248,89 @@ pub extern "C" fn rust_draw_hello() {
         draw_text(64, 64, TEXT.as_ptr().cast());
     }
 }
+
+#[panic_handler]
+fn panic(_info: &PanicInfo) -> ! {
+    loop {}
+}
 ```
 
-- we need to use `#[unsafe(no_mangle)]` to make our symbols callable from C++ with predictable names,
-- we use a `static` `u8` slice with an explicit null terminator (`\0`) for our text, and
-- we have to call `draw_text` in an `unsafe` block, as [foreign functions are assumed to be unsafe](https://doc.rust-lang.org/nomicon/ffi.html).
+rust needs a bit more ceremony when interfacing with the C ABI.
+
+for a start, we needed to [define a panic handler](https://docs.rust-embedded.org/book/start/panicking.html):
+
+> Panicking is a core part of the Rust language. Built-in operations like indexing are runtime checked for memory safety. When out of bounds indexing is attempted this results in a panic.
+>
+> In the standard library panicking has a defined behavior: it unwinds the stack of the panicking thread, unless the user opted for aborting the program on panics.
+>
+> In programs without standard library, however, the panicking behavior is left undefined. A behavior can be chosen by declaring a `#[panic_handler]` function.
+
+we also needed to use `#[unsafe(no_mangle)]` to make our symbols callable from C++ with predictable names.
 
 if you wrote a lot of 2021 edition embedded rust, you might remember that you were allowed to use the `no_mangle` attribute without `unsafe` previously. i'm using rust 2024, where [`unsafe` is now required](https://doc.rust-lang.org/reference/abi.html#the-no_mangle-attribute):
 
 >  The `no_mangle` attribute must be marked with `unsafe` because an unmangled symbol may **collide with another symbol with the same name** (or with a well-known symbol), leading to undefined behavior.
 
+our code uses a `static` `u8` slice with an explicit null terminator (`\0`) for our text (so we don't have to think about dynamic allocations), and we call `draw_text` in an `unsafe` block, as [foreign functions are assumed to be unsafe](https://doc.rust-lang.org/nomicon/ffi.html).
+
+i also needed to add `unstable.build-std = ["core"]` to `.cargo/config.toml` to resolve an error compiling:
+```
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `xtensa-esp32s3-none-elf` target may not be installed
+  = help: consider building the standard library from source with `cargo build -Zbuild-std`
+```
+```toml
+[unstable]
+build-std = ["core"]
+```
+i still feel a bit confused by this - aren't we used `#![no_std]`? i wonder if this is a development environment issue.
+
 ## flashing the firmware
 
-first, we gotta build the rust library:
+to flash the firmware, first, we need to build the rust library:
 ```bash
 cargo +esp build --release --target xtensa-esp32s3-none-elf
 ```
 
-this gives us 
+we can check that our `rust_draw_hello` function is in there:
 ```bash
+xtensa-esp32-elf-objdump \
+  --disassemble='rust_draw_hello' \
+  target/xtensa-esp32s3-none-elf/release/librust_poc.a \
+  | less
+```
+```objdump
+Disassembly of section .text.rust_draw_hello:
+
+00000000 <rust_draw_hello>:
+   0:	004136        	entry	a1, 32
+   3:	0a4c      	movi.n	a10, 64
+   5:	ffffc1        	l32r	a12, 4 <rust_draw_hello+0x4> (ffffc10a <rust_draw_hello+0xffffc10a>)
+   8:	000081        	l32r	a8, fffc0008 <rust_draw_hello+0xfffc0008>
+   b:	0abd      	mov.n	a11, a10
+   d:	0008e0        	callx8	a8
+  10:	f01d      	retw.n
+```
+
+at this point, we can compile our sketch:
+
+```bash
+RUST_OBJ="target/xtensa-esp32s3-none-elf/release/librust_poc.a"
+
 arduino-cli compile --upload \
-  --fqbn 'esp32:esp32:esp32s3:FlashSize=8M,PartitionScheme=default_8MB,PSRAM=disabled,USBMode=hwcdc,CDCOnBoot=cdc,UploadSpeed=921600' \
-  --build-property=build.extra_libs=target/xtensa-esp32s3-none-elf/release/librust_poc.a \
-  --libraries ~/code/T-QT/lib \
-  --port /dev/cu.usbmodem2101 \
+  --fqbn "esp32:esp32:esp32s3:${ARDUINO_SETTINGS}" \
+  --build-property "build.extra_libs=${RUST_OBJ}" \
+  --libraries "${ARDUINO_LIBRARY}" \
+  --port "${PORT}" \
   arduino
 ```
+
+and with a bit of time, we should see "howdy" on our screen!
+
+# thanks :)
+
+the code (yeah i'm moving to codeberg slowly):
+- [djanatyn/rust-t-qt-pro-poc](https://codeberg.org/djanatyn/rust-t-qt-pro-poc)
+
+that's it! thanks for reading :)
