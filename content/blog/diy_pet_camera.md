@@ -11,6 +11,7 @@ categories = ["lab notebook"]
 toc = false
 code_copy = true
 comment = false
+og_image = "/img/petcam_nas.webp"
 +++
 
 # the problem
