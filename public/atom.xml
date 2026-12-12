@@ -144,16 +144,7 @@
 &lt;li&gt;rust functions for C++ to call&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;we&#39;ll export a &lt;code&gt;draw_text(int32_t x, int32_t y, const char *text)&lt;/code&gt; function from C++ (calling internal TFT functions), and we&#39;ll export a &lt;code&gt;rust_draw_hello()&lt;/code&gt; function from Rust (calling &lt;code&gt;draw_text&lt;/code&gt;).&lt;/p&gt;
-&lt;h2 id=&quot;cargo-embedded-edition&quot;&gt;cargo (embedded edition)&lt;a class=&quot;zola-anchor&quot; href=&quot;#cargo-embedded-edition&quot; aria-label=&quot;Anchor link for: cargo-embedded-edition&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
-&lt;/h2&gt;
-&lt;p&gt;we&#39;ll set &lt;code&gt;profile.dev.panic&lt;/code&gt; and &lt;code&gt;profile.release.panic&lt;/code&gt; to &lt;code&gt;&quot;abort&quot;&lt;/code&gt; in &lt;code&gt;Cargo.toml&lt;/code&gt;:&lt;/p&gt;
-&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-6 z-d-7&quot;&gt;package&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;name&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;rust_poc&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;version&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;0.1.0&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;edition&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;2024&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-6 z-d-7&quot;&gt;lib&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;crate-type&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;staticlib&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-6&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;the-c-sketch&quot;&gt;the C++ sketch&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-c-sketch&quot; aria-label=&quot;Anchor link for: the-c-sketch&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
+&lt;h2 id=&quot;cargo-the-c-sketch&quot;&gt;cargo## the C++ sketch&lt;a class=&quot;zola-anchor&quot; href=&quot;#cargo-the-c-sketch&quot; aria-label=&quot;Anchor link for: cargo-the-c-sketch&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;we&#39;ll create a simple program that rotates the screen, fills it with black, and draws some white text.&lt;/p&gt;
 &lt;p&gt;we can just export our &lt;code&gt;rust_draw_hello&lt;/code&gt; functions directly from the arudino sketch:&lt;/p&gt;
