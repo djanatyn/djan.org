@@ -256,7 +256,9 @@ if you wrote a lot of 2021 edition embedded rust, you might remember that you we
 
 >  The `no_mangle` attribute must be marked with `unsafe` because an unmangled symbol may **collide with another symbol with the same name** (or with a well-known symbol), leading to undefined behavior.
 
-our code uses a `static` `u8` slice with an explicit null terminator (`\0`) for our text (so we don't have to think about dynamic allocations), and we call `draw_text` in an `unsafe` block, as [foreign functions are assumed to be unsafe](https://doc.rust-lang.org/nomicon/ffi.html).
+our code uses a `static` `u8` slice with an explicit null terminator (`\0`) for our text (so we don't have to think about dynamic allocations), and we call `draw_text` in an `unsafe` block, as [foreign functions are assumed to be unsafe](https://doc.rust-lang.org/nomicon/ffi.html#calling-foreign-functions):
+
+> Foreign functions are assumed to be `unsafe` so calls to them need to be wrapped with `unsafe {}` as a promise to the compiler that everything contained within truly is safe. C libraries often expose interfaces that aren’t thread-safe, and **almost any function that takes a pointer argument** isn’t valid for all possible inputs since **the pointer could be dangling, and raw pointers fall outside of Rust’s safe memory model.**
 
 i also needed to add `unstable.build-std = ["core"]` to `.cargo/config.toml` to resolve an error compiling:
 ```
