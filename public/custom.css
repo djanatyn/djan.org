@@ -1,3 +1,25 @@
+#icons {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: center;
+}
+
+#icons img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+#webring {
+  display: flex;
+  margin: 1em;
+  gap: 0.25em;
+  align-items: center;
+  justify-content: center;
+}
+
 .sidebar-layout {
   display: grid;
   grid-template-columns: 300px 1fr;
