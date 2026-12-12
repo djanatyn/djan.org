@@ -58,7 +58,7 @@ these devices also send audio and video of your home to servers outside of your 
 In February 2024, approximately **thirteen thousand users of Wyze security cameras received footage of someone else’s home** due to a malfunction in their device’s camera feed. Wyze’s second data breach in less than six months, the incident followed a glitch in September the previous year in response to which several consumers voiced their concern on the social news website Reddit. One person alarmingly wrote **‘I don’t know why, but I can see someone else’s camera,’** while another posted, ‘Apologies if this is your house.’
 {% </quote> %}
 
-Wyze themselves reported that [13,000 users were shown thumbnails, but only 1,504 users clicked on them](https://forums.wyze.com/t/update-on-investigation-of-2-16-24-security-issue/291002/3), but acknowledges that "in some cases an Event Video was able to be viewed".
+Wyze themselves reported that [13,000 users were shown thumbnails, but only 1,504 users clicked on them](https://forums.wyze.com/t/update-on-investigation-of-2-16-24-security-issue/291002/3), acknowledging that "in some cases an Event Video was able to be viewed".
 
 > The incident was caused by a third-party caching client library that was recently integrated into our system. This client library received unprecedented load conditions caused by devices coming back online all at once. As a result of increased demand, it mixed up device ID and user ID mapping and connected some data to incorrect accounts.
 

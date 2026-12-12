@@ -60,7 +60,7 @@
 &lt;/div&gt;&lt;div class=&quot;from&quot;&gt;
 &lt;p&gt;— &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https://www.researchgate.net/publication/397455313_Cute_Surveillance_Embodiment_Subjectivity_and_Intimacy_in_Samanta_Schweblin&amp;#x27;s_Little_Eyesem&quot;&gt;Cute Surveillance: Embodiment, Subjectivity, and Intimacy in Samanta Schweblin’s Little Eyes&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;
-&lt;p&gt;Wyze themselves reported that &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https://forums.wyze.com/t/update-on-investigation-of-2-16-24-security-issue/291002/3&quot;&gt;13,000 users were shown thumbnails, but only 1,504 users clicked on them&lt;/a&gt;, but acknowledges that &quot;in some cases an Event Video was able to be viewed&quot;.&lt;/p&gt;
+&lt;p&gt;Wyze themselves reported that &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https://forums.wyze.com/t/update-on-investigation-of-2-16-24-security-issue/291002/3&quot;&gt;13,000 users were shown thumbnails, but only 1,504 users clicked on them&lt;/a&gt;, acknowledging that &quot;in some cases an Event Video was able to be viewed&quot;.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;The incident was caused by a third-party caching client library that was recently integrated into our system. This client library received unprecedented load conditions caused by devices coming back online all at once. As a result of increased demand, it mixed up device ID and user ID mapping and connected some data to incorrect accounts.&lt;/p&gt;
 &lt;/blockquote&gt;
